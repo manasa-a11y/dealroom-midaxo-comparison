@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealRoom vs Midaxo | Head-to-Head Comparison</title>
+    <!-- Importing DealRoom's Primary Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #00031b;
+            --bg-card: #0b0817;
+            --brand-blue: #0278db;
+            --brand-hover: #1892f5;
+            --text-light: #ffffff;
+            --text-muted: #8b92a5;
+            --accent-gold: #ffd578;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', Tahoma, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Subtle glow background effect */
+        .bg-glow {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(2,120,219,0.15) 0%, rgba(0,3,27,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            margin-top: 40px;
+        }
+
+        .tagline {
+            color: var(--brand-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            color: var(--brand-blue);
+        }
+
+        p.hero-sub {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--brand-blue);
+            color: var(--text-light);
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            box-shadow: 0 4px 15px rgba(2, 120, 219, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Comparison Table */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.dealroom {
+            border: 1px solid var(--brand-blue);
+            box-shadow: 0 10px 40px rgba(2, 120, 219, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-header h2 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .dealroom-badge {
+            background-color: rgba(2, 120, 219, 0.15);
+            color: #5cc0ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(2, 120, 219, 0.4);
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            margin-right: 15px;
+            margin-top: 5px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+
+        .icon-check {
+            background-color: rgba(2, 120, 219, 0.2);
+            color: var(--brand-blue);
+        }
+
+        .icon-cross {
+            background-color: rgba(244, 63, 94, 0.1);
+            color: #f43f5e;
+        }
+
+        .feature-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Interactive ROI Calculator */
+        .calculator-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .calculator-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .calculator-section > p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .calc-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .input-group {
+            text-align: left;
+            background: #060a23;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            width: 350px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--brand-blue);
+            height: 6px;
+            background: #1a1f3c;
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+            margin-bottom: 20px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(2, 120, 219, 0.5);
+        }
+
+        .slider-val {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            float: right;
+            margin-top: -45px;
+        }
+
+        .results {
+            display: flex;
+            gap: 30px;
+        }
+
+        .price-box {
+            background: #060a23;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            width: 250px;
+        }
+
+        .price-box.dealroom {
+            border-color: var(--brand-blue);
+            background: linear-gradient(180deg, rgba(2,120,219,0.1) 0%, rgba(6,10,35,1) 100%);
+        }
+
+        .box-title {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .price.dealroom-price {
+            color: var(--text-light);
+        }
+
+        .price.midaxo-price {
+            color: #f43f5e;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* G2 Badge */
+        .g2-badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .g2-badge {
+            display: flex;
+            align-items: center;
+            background: #0b0817;
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .g2-star {
+            color: #ff9900;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        
+        <header>
+            <div class="tagline">The Purpose-Built Platform for Buyer-Led M&A™</div>
+            <h1>Stop Scaling M&A With <span>Duct Tape</span>.</h1>
+            <p class="hero-sub">Midaxo charges per seat and leaves workflows disconnected. DealRoom gives you unlimited users and natively links your diligence requests to your data room.</p>
+            <div class="g2-badge-container">
+                <div class="g2-badge"><span class="g2-star">★</span> DealRoom UX Score: 9.0/10</div>
+                <div class="g2-badge" style="opacity: 0.6;"><span class="g2-star">★</span> Midaxo UX Score: 8.4/10</div>
+            </div>
+            <button class="btn-primary" onclick="alert('Demo request opened!')">Get a Custom DealRoom Demo</button>
+        </header>
+
+        <section class="calculator-section">
+            <h3>Calculate Your True Platform Cost</h3>
+            <p>Don't be penalized for securely bringing external advisors and larger teams into your deals.</p>
+            
+            <div class="calc-wrapper">
+                <div class="input-group">
+                    <label for="users">Total Deal Team Size (Internal + External)</label>
+                    <div class="slider-val" id="userCount">10</div>
+                    <input type="range" id="users" min="5" max="100" value="10" step="5">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">
+                        When you include lawyers, tax advisors, and SMEs, seat counts explode. DealRoom never limits you.
+                    </p>
+                </div>
+
+                <div class="results">
+                    <div class="price-box dealroom">
+                        <div class="box-title">DealRoom (Flat-Rate)</div>
+                        <div class="price dealroom-price">$15k</div>
+                        <div class="disclaimer">Unlimited Users.<br>Full Lifecycle.</div>
+                    </div>
+
+                    <div class="price-box">
+                        <div class="box-title">Midaxo (Seat-Based)*</div>
+                        <div class="price midaxo-price" id="midaxoPrice">$30k</div>
+                        <div class="disclaimer">Compounding cost.<br>Restricts collaboration.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-grid">
+            <div class="card dealroom">
+                <div class="card-header">
+                    <h2>DealRoom</h2>
+                    <span class="dealroom-badge">The Clear Winner</span>
+                </div>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon icon-check">✓</div>
+                        <div class="feature-content">
+                            <h4>Flat-Rate, Unlimited Users</h4>
+                            <p>Bring your entire organization and all third-party advisors into the platform without worrying about per-seat compounding costs.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-check">✓</div>
+                        <div class="feature-content">
+                            <h4>Natively Linked VDR & Diligence</h4>
+                            <p>Requests are mapped directly to documents in the virtual data room. Total traceability and zero workflow gaps.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-check">✓</div>
+                        <div class="feature-content">
+                            <h4>Rock-Solid Product Stability</h4>
+                            <p>Rated drastically higher on G2 for Ease of Use (9.0) and Product Direction Confidence compared to alternatives.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-check">✓</div>
+                        <div class="feature-content">
+                            <h4>Premium Support Architecture</h4>
+                            <p>Dedicated CSM and extensive, practitioner-built resource library. We are partners in your M&A execution.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Midaxo</h2>
+                </div>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon icon-cross">✗</div>
+                        <div class="feature-content">
+                            <h4>Seat-Based Pricing Trap</h4>
+                            <p>Forces you to ration access or pay exorbitant fees just to get lawyers and consultants into your workspace.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-cross">✗</div>
+                        <div class="feature-content">
+                            <h4>Disconnected Workflows</h4>
+                            <p>No live connection between diligence tracking and the data room. You're still jumping between silos to verify documents.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-cross">✗</div>
+                        <div class="feature-content">
+                            <h4>Documented Quality Issues</h4>
+                            <p>Users report bugs causing notes to disappear, performance lags on large datasets, and a problematic offboarding experience.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon icon-cross">✗</div>
+                        <div class="feature-content">
+                            <h4>Weak Support Infrastructure</h4>
+                            <p>Frequently cited in reviews for poor customer support and lacking comprehensive self-help resources.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Simple interactive script for the cost calculator
+        const userSlider = document.getElementById('users');
+        const userCountDisplay = document.getElementById('userCount');
+        const midaxoPriceDisplay = document.getElementById('midaxoPrice');
+
+        // Assumptions for Midaxo calculation (base platform + per seat cost)
+        const midaxoBase = 12000;
+        const midaxoSeatCost = 1500; 
+
+        function updateCalculator() {
+            const users = parseInt(userSlider.value);
+            userCountDisplay.textContent = users;
+            
+            // Calculate Midaxo Cost
+            const totalMidaxo = midaxoBase + (users * midaxoSeatCost);
+            
+            // Format to 'k' notation
+            const formattedPrice = '$' + (totalMidaxo / 1000).toFixed(1) + 'k';
+            midaxoPriceDisplay.textContent = formattedPrice.replace('.0k', 'k');
+        }
+
+        userSlider.addEventListener('input', updateCalculator);
+        // Initialize
+        updateCalculator();
+    </script>
+</body>
+</html>
